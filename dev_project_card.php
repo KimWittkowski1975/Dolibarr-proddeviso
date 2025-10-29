@@ -546,9 +546,12 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 			print '<tr><td colspan="2" class="opacitymedium">'.$langs->trans("NoTasksYet").'</td></tr>';
 		}
 		
-		// Other attributes (extrafields)
-		include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_view.tpl.php';
+		print '</table>';
 		
+		// Other attributes (extrafields)
+		print '<div class="underbanner clearboth"></div>';
+		print '<table class="border centpercent tableforfield">';
+		include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_view.tpl.php';
 		print '</table>';
 
 		print '</div>';
