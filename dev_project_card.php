@@ -174,18 +174,30 @@ if (empty($reshook)) {
 	// Action to update one extrafield only
 	if ($action == 'update_extras' && $user->hasRight('proddeviso', 'proddeviso', 'write')) {
 		$object->fetch($id);
+		$object->oldcopy = dol_clone($object, 2);
+		
 		$attribute = GETPOST('attribute', 'restricthtml');
-		$value = GETPOST('options_'.$attribute, 'none');
 		
-		// Update extrafield
-		$object->array_options['options_'.$attribute] = $value;
-		$result = $object->insertExtraFields();
+		// Get value from POST and set it
+		$ret = $extrafields->setOptionalsFromPost(null, $object, $attribute);
+		if ($ret < 0) {
+			$error++;
+			setEventMessages($extrafields->error, $extrafields->errors, 'errors');
+		}
 		
-		if ($result > 0) {
+		if (!$error) {
+			$result = $object->updateExtraField($attribute, 'PRODDEVISO_MODIFY');
+			if ($result < 0) {
+				setEventMessages($object->error, $object->errors, 'errors');
+				$error++;
+			}
+		}
+		
+		if (!$error) {
 			$action = '';
 			setEventMessages($langs->trans("RecordSaved"), null, 'mesgs');
 		} else {
-			setEventMessages($object->error, $object->errors, 'errors');
+			$action = 'edit_extras';
 		}
 	}
 
