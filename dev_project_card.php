@@ -177,25 +177,38 @@ if (empty($reshook)) {
 		$object->oldcopy = dol_clone($object, 2);
 		
 		$attribute = GETPOST('attribute', 'restricthtml');
+		$value_posted = GETPOST('options_'.$attribute, 'none');
 		
 		// Get value from POST and set it
 		$ret = $extrafields->setOptionalsFromPost(null, $object, $attribute);
+		
 		if ($ret < 0) {
 			$error++;
 			setEventMessages($extrafields->error, $extrafields->errors, 'errors');
+			setEventMessages("DEBUG: setOptionalsFromPost failed with return: ".$ret, null, 'warnings');
+		} else {
+			setEventMessages("DEBUG: setOptionalsFromPost success. Attribute: ".$attribute.", Value from POST: ".$value_posted.", Value in object: ".$object->array_options['options_'.$attribute], null, 'warnings');
 		}
 		
 		if (!$error) {
 			$result = $object->updateExtraField($attribute, 'PRODDEVISO_MODIFY');
+			
 			if ($result < 0) {
 				setEventMessages($object->error, $object->errors, 'errors');
+				setEventMessages("DEBUG: updateExtraField failed with return: ".$result, null, 'warnings');
 				$error++;
+			} else {
+				setEventMessages("DEBUG: updateExtraField success with return: ".$result, null, 'warnings');
 			}
 		}
 		
 		if (!$error) {
 			$action = '';
 			setEventMessages($langs->trans("RecordSaved"), null, 'mesgs');
+			
+			// Force reload to see changes
+			header("Location: ".$_SERVER['PHP_SELF'].'?id='.$object->id);
+			exit;
 		} else {
 			$action = 'edit_extras';
 		}
@@ -428,7 +441,9 @@ if (($id || $ref) && $action == 'edit') {
 
 // Part to show record
 if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'create'))) {
+		print '<!-- DEBUG: View section started -->';
 		$res = $object->fetch_optionals();
+		print '<!-- DEBUG: fetch_optionals result: '.$res.' -->';
 		
 		$head = devproject_prepare_head($object);
 		
@@ -551,6 +566,18 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		// Other attributes (extrafields)
 		print '<div class="underbanner clearboth"></div>';
 		print '<table class="border centpercent tableforfield">';
+		
+		// Debug: Show what data we have
+		print '<!-- DEBUG Extrafields -->';
+		print '<!-- Object ID: '.$object->id.' -->';
+		print '<!-- Table Element: '.$object->table_element.' -->';
+		print '<!-- Array Options: '.print_r($object->array_options, true).' -->';
+		print '<!-- Extrafields attributes isset: '.(isset($extrafields->attributes[$object->table_element]['label']) ? 'YES' : 'NO').' -->';
+		if (isset($extrafields->attributes[$object->table_element]['label'])) {
+			print '<!-- Extrafields count: '.count($extrafields->attributes[$object->table_element]['label']).' -->';
+		}
+		print '<!-- END DEBUG -->';
+		
 		include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_view.tpl.php';
 		print '</table>';
 
