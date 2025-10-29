@@ -1,0 +1,535 @@
+# ProdDevISO Translation File
+# Copyright (C) 2025 Kim Wittkowski <kim.wittkowski@gmx.de>
+
+#
+# Generic
+#
+
+# Module label 'ModuleProdDevISOName'
+ModuleProdDevISOName = ProdDevISO
+# Module description 'ModuleProdDevISODesc'
+ModuleProdDevISODesc = Product Development & Change Management according to ISO 13485
+
+#
+# Permissions
+#
+Permission104601 = Read development projects
+Permission104602 = Create development projects
+Permission104603 = Modify development projects
+Permission104604 = Delete development projects
+Permission104611 = Read tasks
+Permission104612 = Create tasks
+Permission104613 = Modify tasks
+Permission104614 = Sign tasks
+Permission104621 = Read change requests
+Permission104622 = Create change requests
+Permission104623 = Modify change requests
+Permission104624 = Delete change requests
+Permission104625 = Review change requests
+Permission104626 = Approve change requests
+
+#
+# Admin page
+#
+ProdDevISOSetup = ProdDevISO Setup
+Settings = Settings
+ProdDevISOSetupPage = Module Configuration
+PhaseManagement = Phase Management
+ExternalUsers = External Users
+DevPhasesOverview = Development Phases Overview
+DevTaskTemplates = Development Task Templates
+ChangePhasesOverview = Change Phases Overview
+ChangeTaskTemplates = Change Task Templates
+About = About
+
+# Phases Overview
+DevelopmentPhasesOverview = Development Phases Overview
+DevelopmentPhasesOverviewDesc = This page shows all development phases according to ISO 13485:7.3 with their predefined task templates.
+SelectTasksForTemplate = Select tasks and save them as a reusable template for future projects.
+ChangePhasesOverview = Change Management Phases Overview
+ChangePhasesOverviewDesc = This page shows all change management phases according to ISO 13485:7.3.9 with their predefined task templates. Each change request will automatically get these tasks when created.
+NoPhasesDefined = No phases defined yet
+TaskTemplateSet = Task Template Set
+NoTemplate = No template (all default tasks)
+TaskTemplateSetHelp = Select a predefined template set to create tasks from when creating this project. If no template is selected, all active default tasks will be created.
+NoTaskTemplatesForPhase = No task templates defined for this phase
+TotalPhases = Total Phases
+TotalTaskTemplates = Total Task Templates
+ActiveTaskTemplates = Active Task Templates
+Summary = Summary
+SaveAsTemplate = Save as Template
+TemplateName = Template Name
+EnterTemplateName = Enter template name...
+SaveTemplate = Save Template
+SelectedTasks = Selected tasks
+NoTasksSelected = No tasks selected
+TemplateSaved = Template saved successfully with %s tasks
+TemplateNameAlreadyExists = A template with this name already exists
+ErrorSavingTemplate = Error saving template
+ErrorCreatingTemplate = Error creating template
+
+# Task Templates
+TaskName = Task Name
+TaskOrder = Task Order
+Order = Order
+Active = Active
+AddTaskTemplate = Add Task Template
+TaskTemplateCreated = Task template created successfully
+TaskTemplateUpdated = Task template updated successfully
+TaskTemplateDeleted = Task template deleted successfully
+DeleteTaskTemplate = Delete Task Template
+ConfirmDeleteTaskTemplate = Are you sure you want to delete this task template?
+NoTaskTemplates = No task templates defined for this phase
+Select = Select
+
+# Change Management Phases
+PhaseChangeSubmission = Change Submission
+PhaseInitialReview = Initial Review
+PhaseImpactAssessment = Impact Assessment
+PhaseDepartmentReviews = Department Reviews
+PhaseCCBDecision = CCB Decision
+PhaseImplementation = Implementation
+PhaseVerification = Verification
+PhaseClosure = Closure
+
+#
+# Main Menu
+#
+ProdDevISOArea = ProdDevISO
+TopMenuProdDevISO = ProdDevISO
+LeftMenuProdDevISO = ProdDevISO
+LeftMenuProdDevISO_DevProjects = Development Projects
+LeftMenuProdDevISO_ChangeRequests = Change Requests
+
+#
+# Dashboard
+#
+DraftProjects = Draft Projects
+ProjectsInProgress = Projects in Progress
+CompletedProjects = Completed Projects
+CancelledProjects = Cancelled Projects
+RecentlyModifiedProjects = Recently Modified Projects (%s)
+Statistics = Statistics
+QuickActions = Quick Actions
+ViewAllProjects = View All Projects
+NewDevelopmentProject = New Development Project
+StartNewProductDevelopment = Start a new ISO 13485 compliant product development project
+StartProject = Start Project
+NewChangeRequest = New Change Request
+InitiateChangeManagement = Initiate a change management process
+CreateChangeRequest = Create Change Request
+ViewAll = View All
+BrowseAllRecords = Browse all projects and change requests
+Projects = Projects
+Changes = Changes
+OpenChangeRequests = Open Change Requests
+DevelopmentProjects = Development Projects
+ChangeRequests = Change Requests
+ListChangeRequest = List Change Requests
+ChangeRequestTemplates = Change Request Templates
+ChangeTemplateSetOverviewDesc = This page shows all saved change request templates. Click on a template to view its details including all phases and tasks.
+Low = Low
+Medium = Medium
+High = High
+Critical = Critical
+Draft = Draft
+Submitted = Submitted
+UnderReview = Under Review
+Approved = Approved
+Rejected = Rejected
+OnHold = On Hold
+Implemented = Implemented
+Total = Total
+NoPermission = No Permission
+
+#
+# Development Projects
+#
+DevProject = Development Project
+DevProjects = Development Projects
+DevProjectList = Development Projects
+NewDevProject = New Development Project
+ShowDevProject = Show Development Project
+CreateDevProject = Create Development Project
+ModifyDevProject = Modify Development Project
+DeleteDevProject = Delete Development Project
+CloneDevProject = Clone Development Project
+ListDevProject = List Development Projects
+DevProjectTemplates = Development Project Templates
+ProjectRef = Project Reference
+ProjectLabel = Project Name
+ProjectDescription = Project Description
+ResponsibleUser = Responsible User
+StartDate = Start Date
+TargetCompletionDate = Target Completion Date
+ActualCompletionDate = Actual Completion Date
+ProjectStatus = Project Status
+LinkedProduct = Linked Product
+LinkedProject = Linked Dolibarr Project
+LinkedProjectHelp = Link this development project to an existing Dolibarr project for resource and time tracking
+NoProjectYet = No projects yet
+DevTemplateSetOverviewDesc = This page shows all saved development project templates. Click on a template to view its details including all phases and tasks.
+BackToPhaseOverview = Back to Phase Overview
+
+#
+# Development Phases (ISO 13485:7.3)
+#
+DevPhase = Development Phase
+DevPhases = Development Phases
+PhaseCode = Phase Code
+PhaseName = Phase Name
+PhaseOrder = Phase Order
+PhaseDescription = Phase Description
+ISOReference = ISO Reference
+IsActive = Active
+PhaseProgress = Phase Progress
+PhaseLocked = Phase Locked (Complete previous phase first)
+PhaseUnlocked = Phase Unlocked
+
+# ISO 13485 Phase Names
+Phase1_Planning = Design & Development Planning
+Phase2_Input = Design Input
+Phase3_Output = Design Output
+Phase4_Review = Design Review
+Phase5_Verification = Design Verification
+Phase6_Validation = Design Validation
+Phase7_Transfer = Design Transfer
+
+# ISO 13485 Phase Descriptions
+Phase1_PlanningDesc = Project initiation, resource planning, risk management plan setup, development schedule
+Phase2_InputDesc = Requirements specification, regulatory requirements identification, user requirements documentation, input review and approval
+Phase3_OutputDesc = Technical specifications, manufacturing instructions, acceptance criteria definition, design output documentation
+Phase4_ReviewDesc = Design review meetings, systematic evaluation, document review, design review records
+Phase5_VerificationDesc = Test protocol creation, verification testing, test report documentation, verification records
+Phase6_ValidationDesc = Usability testing, clinical evaluation (if applicable), performance validation, validation records
+Phase7_TransferDesc = Production release, training documentation, process validation, transfer records
+
+#
+# Development Tasks
+#
+DevTask = Task
+DevTasks = Tasks
+NewTask = New Task
+ShowTask = Show Task
+CreateTask = Create Task
+ModifyTask = Modify Task
+DeleteTask = Delete Task
+TaskName = Task Name
+TaskDescription = Task Description
+TaskOrder = Task Order
+TaskStatus = Task Status
+DueDate = Due Date
+CompletedDate = Completed Date
+TaskAssignment = Task Assignment
+AssignedUser = Assigned User
+ChangeAssignment = Change Assignment
+ExternalUser = External User
+ExternalUserName = External User Name
+ExternalUserEmail = External User Email
+SignTask = Sign Task
+SignedBy = Signed By
+SignatureDate = Signature Date
+NotifyExternal = Notify External User
+UploadDocument = Upload Document
+TaskDocuments = Task Documents
+NoTasksYet = No tasks yet
+
+#
+# Task Status
+#
+StatusNotStarted = Not Started
+StatusInProgress = In Progress
+StatusUnderReview = Under Review
+StatusCompleted = Completed
+StatusBlocked = Blocked
+NotStarted = Not Started
+InProgress = In Progress
+UnderReview = Under Review
+Review = Review
+Completed = Completed
+Blocked = Blocked
+
+# Progress Tracking
+Progress = Progress
+ProgressUpdated = Progress updated successfully
+StatusUpdated = Status updated successfully
+NotesUpdated = Notes updated successfully
+UpdateProgress = Update Progress
+StatusUpdate = Status Update
+ProcessingNotes = Processing Notes
+StartedDate = Started Date
+CompletedDate = Completed Date
+
+#
+# Project Status
+#
+StatusDraft = Draft
+StatusValidated = In Progress
+StatusCancelled = Cancelled
+Draft = Draft
+Validated = In Progress
+Cancelled = Cancelled
+
+#
+# Documents
+#
+FileName = File Name
+FileSize = File Size
+UploadDate = Upload Date
+UploadedBy = Uploaded By
+DocumentDescription = Document Description
+NoDocuments = No documents uploaded yet
+
+#
+# Change Management
+#
+ChangeRequest = Change Request
+ChangeRequests = Change Requests
+ChangeRequestList = Change Requests
+NewChangeRequest = New Change Request
+ShowChangeRequest = Show Change Request
+CreateChangeRequest = Create Change Request
+ModifyChangeRequest = Modify Change Request
+DeleteChangeRequest = Delete Change Request
+ChangeTask = Change Task
+ChangeTasks = Change Tasks
+NewChangeTask = New Change Task
+CloneChangeRequest = Clone Change Request
+ChangeRef = Change Reference
+ChangeTitle = Change Title
+ChangeDescription = Change Description
+ChangeJustification = Justification
+ChangePriority = Priority
+ChangeCategory = Category
+ChangeStatus = Change Status
+ChangeDecision = Decision
+ChangeDecisionDate = Decision Date
+ChangeDecisionJustification = Decision Justification
+Requester = Requester
+RequestDate = Request Date
+CurrentPhase = Current Phase
+
+#
+# Change Workflow Phases (ISO 13485:7.3.9)
+#
+ChangeSubmission = Change Submission
+InitialReview = Initial Review
+ImpactAssessment = Impact Assessment
+DepartmentReviews = Department Reviews
+CCBDecision = CCB Decision
+Implementation = Implementation
+Verification = Verification
+ChangeClosure = Change Closure
+
+#
+# Change Workflow Actions
+#
+Submit = Submit
+StartInitialReview = Start Initial Review
+CompleteInitialReview = Complete Initial Review
+StartImpactAssessment = Start Impact Assessment
+CompleteImpactAssessment = Complete Impact Assessment
+StartDepartmentReviews = Start Department Reviews
+CompleteDepartmentReviews = Complete Department Reviews
+StartCCBDecision = Start CCB Decision
+Approve = Approve
+Reject = Reject
+PutOnHold = Put On Hold
+AddImpact = Add Impact
+SelectDepartmentsForReview = Select Departments for Review
+
+#
+# Confirmations
+#
+ConfirmDeleteChangeRequest = Confirm deletion of this change request?
+ConfirmCloneChangeRequest = Confirm cloning this change request?
+ConfirmApproveChangeRequest = Confirm approval of this change request?
+ConfirmRejectChangeRequest = Confirm rejection of this change request?
+ConfirmPutOnHold = Confirm putting this change request on hold?
+
+#
+# Departments
+#
+Department = Department
+Departments = Departments
+RnD = R&D
+Production = Production
+QualityAssurance = Quality Assurance
+RegulatoryAffairs = Regulatory Affairs
+Service = Service
+Sales = Sales
+Marketing = Marketing
+
+#
+# Reviews
+#
+Review = Review
+Reviews = Reviews
+Reviewer = Reviewer
+ReviewStatus = Review Status
+ReviewDate = Review Date
+ReviewComments = Comments
+ReviewerName = Reviewer Name
+ReviewerEmail = Reviewer Email
+NoReviews = No reviews yet
+
+#
+# Review Status
+#
+ReviewPending = Pending
+ReviewApproved = Approved
+ReviewRejected = Rejected
+ReviewComment = Comment Only
+ReviewApprove = Approve Review
+ReviewReject = Reject Review
+RejectionReasonRequired = Rejection reason is required
+
+#
+# Impact Analysis
+#
+ImpactAnalysis = Impact Analysis
+ImpactArea = Impact Area
+RiskLevel = Risk Level
+RiskLow = Low Risk
+RiskMedium = Medium Risk
+RiskHigh = High Risk
+Mitigation = Mitigation
+ImpactDescription = Impact Description
+NoImpacts = No impacts recorded yet
+ImpactAdded = Impact added successfully
+
+#
+# Implementation & Verification
+#
+ImplementationNotes = Implementation Notes
+VerificationNotes = Verification Notes
+
+#
+# Success Messages
+#
+ChangeRequestCreated = Change request created successfully
+ChangeRequestSubmitted = Change request submitted successfully
+InitialReviewStarted = Initial review started
+InitialReviewCompleted = Initial review completed
+ImpactAssessmentStarted = Impact assessment started
+ImpactAssessmentCompleted = Impact assessment completed
+DepartmentReviewsStarted = Department reviews started
+DepartmentReviewsCompleted = Department reviews completed
+CCBDecisionStarted = CCB decision phase started
+ChangeRequestApproved = Change request approved
+ChangeRequestRejected = Change request rejected
+ChangeRequestOnHold = Change request put on hold
+ChangeRequestCloned = Change request cloned successfully
+ReviewApproved = Review approved successfully
+ReviewRejected = Review rejected
+
+#
+# Error Messages
+#
+ErrorSelectAtLeastOneDepartment = Please select at least one department for review
+
+#
+# Change Priority
+#
+Low = Low
+Medium = Medium
+High = High
+Critical = Critical
+PriorityLow = Low
+PriorityMedium = Medium
+PriorityHigh = High
+PriorityCritical = Critical
+Priority = Priority
+
+#
+# Change Category
+#
+Design = Design
+Process = Process
+Documentation = Documentation
+Software = Software
+Hardware = Hardware
+Other = Other
+Category = Category
+ChangeStatusDraft = Draft
+ChangeStatusSubmitted = Submitted
+ChangeStatusUnderReview = Under Review
+ChangeStatusApproved = Approved
+ChangeStatusRejected = Rejected
+ChangeStatusOnHold = On Hold
+ChangeStatusImplemented = Implemented
+
+#
+# Change Decisions
+#
+DecisionApproved = Approved
+DecisionRejected = Rejected
+DecisionOnHold = On Hold
+
+#
+# Common
+#
+Title = Title
+Description = Description
+Justification = Justification
+Product = Product
+StartDate = Start Date
+CompletedDate = Completed Date
+Comments = Comments
+Actions = Actions
+Phase = Phase
+Pending = Pending
+NotePublic = Public Note
+NotePrivate = Private Note
+DateCreation = Creation Date
+DateModification = Modification Date
+UserAuthor = Created By
+UserModif = Modified By
+BackToList = Back to List
+ConfirmDeleteObject = Confirm deletion of this object?
+ConfirmCloneObject = Confirm cloning this object?
+NoResultsFound = No results found
+TotalTasks = Total Tasks
+CompletedTasks = Completed Tasks
+PercentComplete = % Complete
+PhaseComplete = Phase Complete
+AllPhasesComplete = All Phases Complete
+SaveSignature = Save Signature
+ClearSignature = Clear Signature
+EmailSent = Email sent successfully
+EmailNotSent = Failed to send email
+TaskCompletedSuccessfully = Task completed successfully
+ProjectCreatedSuccessfully = Project created successfully
+ChangeRequestCreatedSuccessfully = Change request created successfully
+
+#
+# Errors
+#
+ErrorNoPhases = No ISO phases found. Please configure phases in admin.
+ErrorPhaseLocked = This phase is locked. Complete the previous phase first.
+ErrorNoProject = Project not found
+ErrorNoTask = Task not found
+ErrorNoChangeRequest = Change request not found
+ErrorMissingData = Required data missing
+ErrorInvalidEmail = Invalid email address
+ErrorTaskNotSigned = Task must be signed before phase completion
+
+#
+# Email Templates
+#
+TaskAssignedSubject = New Task Assigned: %s
+TaskAssignedMessage = You have been assigned a new task: %s. Please review and complete it by %s.
+TaskCompletedSubject = Task Completed: %s
+TaskCompletedMessage = The task "%s" has been completed by %s on %s.
+TaskReminderSubject = Task Reminder: %s
+TaskReminderMessage = Reminder: Your task "%s" is due on %s.
+ChangeRequestSubmittedSubject = New Change Request: %s
+ChangeRequestSubmittedMessage = A new change request has been submitted: %s. Please review.
+DepartmentReviewNeededSubject = Department Review Needed: %s
+DepartmentReviewNeededMessage = Your department review is needed for change request: %s.
+YouHaveBeenAssigned = You have been assigned to the following task
+ViewTaskDetails = View task details
+DearUser = Dear %s
+BestRegards = Best regards
+TaskAssignedTo = Task assigned to
+CompletedBy = Completed by
