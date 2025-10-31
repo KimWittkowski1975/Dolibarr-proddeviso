@@ -71,7 +71,7 @@ class ChangeRequest extends CommonObject
 		'title' => array('type'=>'varchar(255)', 'label'=>'Title', 'enabled'=>'1', 'position'=>30, 'notnull'=>1, 'visible'=>1, 'searchall'=>1, 'css'=>'minwidth300', 'cssview'=>'wordbreak', 'showoncombobox'=>'2', 'validate'=>'1'),
 		'description' => array('type'=>'html', 'label'=>'Description', 'enabled'=>'1', 'position'=>40, 'notnull'=>1, 'visible'=>3),
 		'justification' => array('type'=>'html', 'label'=>'Justification', 'enabled'=>'1', 'position'=>50, 'notnull'=>0, 'visible'=>3),
-		'fk_product' => array('type'=>'integer:Product:product/class/product.class.php:1:fk_product_type IN (0,1)', 'label'=>'Product', 'enabled'=>'1', 'position'=>60, 'notnull'=>0, 'visible'=>1, 'index'=>1, 'css'=>'maxwidth500 widthcentpercentminusxx', 'validate'=>'1'),
+		'fk_product' => array('type'=>'integer:Product:product/class/product.class.php:1:(t.fk_product_type:=:0) OR (t.fk_product_type:=:1)', 'label'=>'Product', 'enabled'=>'1', 'position'=>60, 'notnull'=>0, 'visible'=>1, 'index'=>1, 'css'=>'maxwidth500 widthcentpercentminusxx', 'validate'=>'1'),
 		'fk_user_requester' => array('type'=>'integer:User:user/class/user.class.php', 'label'=>'Requester', 'enabled'=>'1', 'position'=>70, 'notnull'=>1, 'visible'=>1, 'index'=>1, 'css'=>'maxwidth500 widthcentpercentminusxx', 'validate'=>'1'),
 		'request_date' => array('type'=>'date', 'label'=>'RequestDate', 'enabled'=>'1', 'position'=>80, 'notnull'=>1, 'visible'=>1),
 		'priority' => array('type'=>'integer', 'label'=>'Priority', 'enabled'=>'1', 'position'=>90, 'notnull'=>1, 'visible'=>1, 'default'=>'2', 'arrayofkeyval'=>array(1=>'Low', 2=>'Medium', 3=>'High', 4=>'Critical')),
