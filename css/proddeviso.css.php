@@ -111,26 +111,38 @@ div.mainmenu.proddeviso {
 	/* ... */
 }
 
-/* Compact Phase Tabs - Make them fit in one row */
+/* Compact Phase Tabs - Make them fit in one row and align left */
 .fiche .tabBar {
 	text-align: left !important;
 	white-space: nowrap;
 	overflow-x: auto;
 	overflow-y: hidden;
+	margin-left: 0 !important;
+	padding-left: 0 !important;
 }
 
 .fiche .tabBar table {
 	width: auto !important;
-	min-width: 100%;
+	min-width: auto !important;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+	float: left !important;
 }
 
 .fiche .tabBar table td {
 	padding: 4px 8px !important;
 	white-space: nowrap;
-	font-size: 0.9em;
+	font-size: 0.85em;
 }
 
 .fiche .tabBar table td a {
-	padding: 6px 12px !important;
+	padding: 5px 10px !important;
 	display: inline-block;
+}
+
+/* Clear float after tabs */
+.fiche .tabBar::after {
+	content: "";
+	display: table;
+	clear: both;
 }
