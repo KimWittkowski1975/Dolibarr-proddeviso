@@ -65,6 +65,11 @@ function proddevisoAdminPrepareHead()
 	$head[$h][2] = 'change_task_templates';
 	$h++;
 
+	$head[$h][0] = dol_buildpath("/proddeviso/admin/task_template_sets.php", 1);
+	$head[$h][1] = $langs->trans("TaskTemplateSets");
+	$head[$h][2] = 'task_template_sets';
+	$h++;
+
 	$head[$h][0] = dol_buildpath("/proddeviso/admin/about.php", 1);
 	$head[$h][1] = $langs->trans("About");
 	$head[$h][2] = 'about';

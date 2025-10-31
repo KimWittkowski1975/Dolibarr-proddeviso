@@ -40,6 +40,7 @@ DevPhasesOverview = Development Phases Overview
 DevTaskTemplates = Development Task Templates
 ChangePhasesOverview = Change Phases Overview
 ChangeTaskTemplates = Change Task Templates
+TaskTemplateSets = Task Template Sets
 About = About
 
 # Phases Overview
@@ -81,6 +82,21 @@ DeleteTaskTemplate = Delete Task Template
 ConfirmDeleteTaskTemplate = Are you sure you want to delete this task template?
 NoTaskTemplates = No task templates defined for this phase
 Select = Select
+
+# Task Template Sets
+TemplateType = Template Type
+Development = Development
+Change = Change
+SelectTemplate = Select Template
+TemplateInformation = Template Information
+NoTemplatesAvailable = No templates available
+CreateFirstTemplate = Create First Template
+TotalTasksInTemplate = Total Tasks in Template
+NoTasksInTemplate = No tasks in this template
+TemplateNotFound = Template not found
+DeleteTemplate = Delete Template
+ConfirmDeleteTemplate = Are you sure you want to delete this template and all its tasks?
+TemplateSetDeleted = Template set deleted successfully
 
 # Change Management Phases
 PhaseChangeSubmission = Change Submission
