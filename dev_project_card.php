@@ -622,7 +622,11 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		print '<div class="underbanner clearboth"></div>';
 
 		print '<div style="text-align: left !important;">';
-		print load_fiche_titre($langs->trans("DevPhases"), '', '');
+		print '<table class="centpercent notopnoleftnoright table-fiche-title" style="margin-bottom: 10px; text-align: left !important;">';
+		print '<tr class="titre">';
+		print '<td class="nobordernopadding" style="text-align: left !important;">';
+		print '<div class="titre inline-block" style="text-align: left !important;">'.$langs->trans("DevPhases").'</div>';
+		print '</td></tr></table>';
 		print '</div>';
 
 		// Get phases
