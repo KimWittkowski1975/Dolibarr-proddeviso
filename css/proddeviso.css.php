@@ -111,6 +111,16 @@ div.mainmenu.proddeviso {
 	/* ... */
 }
 
+/* Development Phases - Everything aligned left */
+div.fiche {
+	text-align: left !important;
+}
+
+div.fiche > div {
+	text-align: left !important;
+	margin-left: 0 !important;
+}
+
 /* Compact Phase Tabs - Make them fit in one row and align left */
 .fiche .tabBar {
 	text-align: left !important;
@@ -130,7 +140,7 @@ div.mainmenu.proddeviso {
 }
 
 .fiche .tabBar table td {
-	padding: 4px 8px !important;
+	padding: 4px 6px !important;
 	white-space: nowrap;
 	font-size: 0.85em;
 }
@@ -145,4 +155,14 @@ div.mainmenu.proddeviso {
 	content: "";
 	display: table;
 	clear: both;
+}
+
+/* Task table also left aligned */
+.fiche .div-table-responsive-no-min {
+	text-align: left !important;
+}
+
+.fiche table.tagtable {
+	margin-left: 0 !important;
+	text-align: left !important;
 }
