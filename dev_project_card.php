@@ -572,7 +572,6 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		print '<!-- DEBUG Extrafields -->';
 		include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_view.tpl.php';
 		print '</div>';
-		print '</div>';
 
 		print '<div class="clearboth"></div>';
 
@@ -618,7 +617,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		// Phase Tabs with Tasks
-		print '<div class="ficheleft">';
+		print '<div style="clear:both; width:100%;">';
 		print '<div class="underbanner clearboth"></div>';
 
 		print load_fiche_titre($langs->trans("DevPhases"), '', '');
