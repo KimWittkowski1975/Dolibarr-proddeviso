@@ -110,3 +110,27 @@ div.mainmenu.proddeviso {
 .myclasscss {
 	/* ... */
 }
+
+/* Compact Phase Tabs - Make them fit in one row */
+.fiche .tabBar {
+	text-align: left !important;
+	white-space: nowrap;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
+.fiche .tabBar table {
+	width: auto !important;
+	min-width: 100%;
+}
+
+.fiche .tabBar table td {
+	padding: 4px 8px !important;
+	white-space: nowrap;
+	font-size: 0.9em;
+}
+
+.fiche .tabBar table td a {
+	padding: 6px 12px !important;
+	display: inline-block;
+}
