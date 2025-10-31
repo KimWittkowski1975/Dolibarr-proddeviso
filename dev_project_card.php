@@ -618,10 +618,12 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		}
 
 		// Phase Tabs with Tasks
-		print '<div class="fichecenter">';
+		print '<div class="fichecenter" style="text-align: left !important;">';
 		print '<div class="underbanner clearboth"></div>';
 
+		print '<div style="text-align: left !important;">';
 		print load_fiche_titre($langs->trans("DevPhases"), '', '');
+		print '</div>';
 
 		// Get phases
 		$phases = $phase->getPhasesByProject($object->id);
