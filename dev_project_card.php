@@ -571,7 +571,9 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		// Debug: Show what data we have
 		print '<!-- DEBUG Extrafields -->';
 		include DOL_DOCUMENT_ROOT.'/core/tpl/extrafields_view.tpl.php';
+		print '</table>';
 		print '</div>';
+		print '</div>'; // Close fichehalfright
 
 		print '<div class="clearboth"></div>';
 
