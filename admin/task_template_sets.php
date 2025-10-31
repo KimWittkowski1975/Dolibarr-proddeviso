@@ -124,10 +124,10 @@ $url_change = $_SERVER["PHP_SELF"].'?type=change';
 
 if ($type == 'dev') {
 	print '<a class="butAction" style="margin-right: 10px;" href="'.$url_dev.'">'.$langs->trans("Development").'</a>';
-	print '<a class="butActionRefused" style="margin-right: 10px;" href="'.$url_change.'">'.$langs->trans("Change").'</a>';
+	print '<a class="butActionRefused" style="margin-right: 10px;" href="'.$url_change.'">'.$langs->trans("Changes").'</a>';
 } else {
 	print '<a class="butActionRefused" style="margin-right: 10px;" href="'.$url_dev.'">'.$langs->trans("Development").'</a>';
-	print '<a class="butAction" style="margin-right: 10px;" href="'.$url_change.'">'.$langs->trans("Change").'</a>';
+	print '<a class="butAction" style="margin-right: 10px;" href="'.$url_change.'">'.$langs->trans("Changes").'</a>';
 }
 print '</div>';
 
@@ -227,12 +227,24 @@ if ($template_id > 0) {
 		$db->free($resql);
 		
 		// Get tasks in template grouped by phase
-		$sql = "SELECT t.rowid, t.task_name, t.description, t.task_order, t.phase_name, t.is_active";
-		$sql .= " FROM ".MAIN_DB_PREFIX."proddeviso_".$type."_task_template as t";
-		$sql .= " INNER JOIN ".MAIN_DB_PREFIX."proddeviso_".$type."_task_template_set_line as l ON l.fk_task_template = t.rowid";
-		$sql .= " WHERE l.fk_template_set = ".(int)$template_id;
-		$sql .= " AND t.entity IN (".getEntity('proddeviso').")";
-		$sql .= " ORDER BY t.phase_name ASC, t.task_order ASC, t.rowid ASC";
+		if ($type == 'dev') {
+			// Dev tasks have fk_phase, need to join with phase table
+			$sql = "SELECT t.rowid, t.task_name, t.description, t.task_order, t.is_active, p.phase_name";
+			$sql .= " FROM ".MAIN_DB_PREFIX."proddeviso_dev_task_template as t";
+			$sql .= " INNER JOIN ".MAIN_DB_PREFIX."proddeviso_dev_task_template_set_line as l ON l.fk_task_template = t.rowid";
+			$sql .= " INNER JOIN ".MAIN_DB_PREFIX."proddeviso_dev_phase as p ON p.rowid = t.fk_phase";
+			$sql .= " WHERE l.fk_template_set = ".(int)$template_id;
+			$sql .= " AND t.entity IN (".getEntity('proddeviso').")";
+			$sql .= " ORDER BY p.phase_order ASC, t.task_order ASC, t.rowid ASC";
+		} else {
+			// Change tasks have phase_name directly
+			$sql = "SELECT t.rowid, t.task_name, t.description, t.task_order, t.phase_name, t.is_active";
+			$sql .= " FROM ".MAIN_DB_PREFIX."proddeviso_change_task_template as t";
+			$sql .= " INNER JOIN ".MAIN_DB_PREFIX."proddeviso_change_task_template_set_line as l ON l.fk_task_template = t.rowid";
+			$sql .= " WHERE l.fk_template_set = ".(int)$template_id;
+			$sql .= " AND t.entity IN (".getEntity('proddeviso').")";
+			$sql .= " ORDER BY t.phase_name ASC, t.task_order ASC, t.rowid ASC";
+		}
 		
 		$resql = $db->query($sql);
 		if ($resql) {

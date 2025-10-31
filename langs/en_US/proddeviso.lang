@@ -87,6 +87,7 @@ Select = Select
 TemplateType = Template Type
 Development = Development
 Change = Change
+Changes = Changes
 SelectTemplate = Select Template
 TemplateInformation = Template Information
 NoTemplatesAvailable = No templates available
