@@ -112,57 +112,61 @@ div.mainmenu.proddeviso {
 }
 
 /* Development Phases - Everything aligned left */
-div.fiche {
+.fichecenter {
 	text-align: left !important;
+	margin: 0 auto !important;
+	max-width: none !important;
 }
 
-div.fiche > div {
+.fichecenter .fiche-titre {
 	text-align: left !important;
 	margin-left: 0 !important;
 }
 
 /* Compact Phase Tabs - Make them fit in one row and align left */
-.fiche .tabBar {
+.fichecenter .tabBar {
 	text-align: left !important;
 	white-space: nowrap;
 	overflow-x: auto;
 	overflow-y: hidden;
 	margin-left: 0 !important;
 	padding-left: 0 !important;
+	justify-content: flex-start !important;
 }
 
-.fiche .tabBar table {
+.fichecenter .tabBar table {
 	width: auto !important;
 	min-width: auto !important;
 	margin-left: 0 !important;
 	margin-right: auto !important;
-	float: left !important;
+	float: none !important;
+	display: inline-table !important;
 }
 
-.fiche .tabBar table td {
+.fichecenter .tabBar table tbody,
+.fichecenter .tabBar table tr {
+	display: table-row !important;
+}
+
+.fichecenter .tabBar table td {
 	padding: 4px 6px !important;
 	white-space: nowrap;
 	font-size: 0.85em;
+	display: table-cell !important;
 }
 
-.fiche .tabBar table td a {
+.fichecenter .tabBar table td a {
 	padding: 5px 10px !important;
 	display: inline-block;
 }
 
-/* Clear float after tabs */
-.fiche .tabBar::after {
-	content: "";
-	display: table;
-	clear: both;
-}
-
 /* Task table also left aligned */
-.fiche .div-table-responsive-no-min {
+.fichecenter .div-table-responsive-no-min {
 	text-align: left !important;
+	margin-left: 0 !important;
 }
 
-.fiche table.tagtable {
+.fichecenter table.tagtable {
 	margin-left: 0 !important;
 	text-align: left !important;
 }
