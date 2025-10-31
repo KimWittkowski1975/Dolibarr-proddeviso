@@ -111,16 +111,18 @@ div.mainmenu.proddeviso {
 	/* ... */
 }
 
-/* Development Phases - Everything aligned left */
+/* Development Phases - Force left alignment */
 .fichecenter {
 	text-align: left !important;
-	margin: 0 auto !important;
-	max-width: none !important;
 }
 
-.fichecenter .fiche-titre {
+.fichecenter .table-fiche-title {
 	text-align: left !important;
 	margin-left: 0 !important;
+}
+
+.fichecenter .table-fiche-title td {
+	text-align: left !important;
 }
 
 /* Compact Phase Tabs - Make them fit in one row and align left */
@@ -139,24 +141,17 @@ div.mainmenu.proddeviso {
 	min-width: auto !important;
 	margin-left: 0 !important;
 	margin-right: auto !important;
-	float: none !important;
 	display: inline-table !important;
 }
 
-.fichecenter .tabBar table tbody,
-.fichecenter .tabBar table tr {
-	display: table-row !important;
-}
-
 .fichecenter .tabBar table td {
-	padding: 4px 6px !important;
+	padding: 3px 5px !important;
 	white-space: nowrap;
 	font-size: 0.85em;
-	display: table-cell !important;
 }
 
 .fichecenter .tabBar table td a {
-	padding: 5px 10px !important;
+	padding: 4px 8px !important;
 	display: inline-block;
 }
 
