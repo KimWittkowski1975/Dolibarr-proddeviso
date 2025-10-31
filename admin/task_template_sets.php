@@ -145,6 +145,9 @@ print '</tr>';
 print '<tr class="oddeven">';
 print '<td>';
 
+// Hidden field to preserve type
+print '<input type="hidden" name="type" value="'.$type.'">';
+
 // Get available templates
 $sql = "SELECT rowid, template_name, description";
 $sql .= " FROM ".MAIN_DB_PREFIX."proddeviso_".$type."_task_template_set";
