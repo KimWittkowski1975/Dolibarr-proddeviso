@@ -128,11 +128,19 @@ if (empty($reshook)) {
 					// Create phase instances
 					$result = $object->createPhaseInstances();
 					if ($result > 0) {
-						$db->commit();
-						setEventMessages($langs->trans("ChangeRequestCreated"), null, 'mesgs');
-						$urltogo = dol_buildpath('/custom/proddeviso/change_request_card.php', 1).'?id='.$id;
-						header("Location: ".$urltogo);
-						exit;
+						// Create tasks from templates
+						$result = $object->createTasksFromTemplate($user);
+						if ($result >= 0) {
+							$db->commit();
+							setEventMessages($langs->trans("ChangeRequestCreated"), null, 'mesgs');
+							$urltogo = dol_buildpath('/custom/proddeviso/change_request_card.php', 1).'?id='.$id;
+							header("Location: ".$urltogo);
+							exit;
+						} else {
+							$db->rollback();
+							setEventMessages($object->error, $object->errors, 'errors');
+							$action = 'create';
+						}
 					} else {
 						$db->rollback();
 						setEventMessages($object->error, $object->errors, 'errors');

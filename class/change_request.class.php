@@ -640,6 +640,21 @@ class ChangeRequest extends CommonObject
 		
 		require_once __DIR__ . '/change_task.class.php';
 		
+		// First, get phase IDs for this change request
+		$phase_ids = array();
+		$sql_phases = "SELECT rowid, phase_name FROM ".MAIN_DB_PREFIX."proddeviso_change_phase";
+		$sql_phases .= " WHERE fk_change_request = ".((int) $this->id);
+		$resql_phases = $this->db->query($sql_phases);
+		if ($resql_phases) {
+			while ($obj_phase = $this->db->fetch_object($resql_phases)) {
+				$phase_ids[$obj_phase->phase_name] = $obj_phase->rowid;
+			}
+			$this->db->free($resql_phases);
+		} else {
+			$this->error = "Unable to fetch change phases";
+			return -1;
+		}
+		
 		// Get all active task templates for change management
 		$sql = "SELECT t.rowid, t.phase_name, t.task_order, t.task_name, t.description";
 		$sql .= " FROM ".MAIN_DB_PREFIX."proddeviso_change_task_template as t";
@@ -671,9 +686,16 @@ class ChangeRequest extends CommonObject
 		for ($i = 0; $i < $num; $i++) {
 			$obj = $this->db->fetch_object($resql);
 			
+			// Get the phase ID for this task
+			if (!isset($phase_ids[$obj->phase_name])) {
+				$this->error = "Phase not found: ".$obj->phase_name;
+				$this->db->free($resql);
+				return -1;
+			}
+			
 			$task = new ChangeTask($this->db);
 			$task->fk_change_request = $this->id;
-			$task->phase_name = $obj->phase_name;
+			$task->fk_change_phase = $phase_ids[$obj->phase_name];
 			$task->task_order = $obj->task_order;
 			$task->task_name = $obj->task_name;
 			$task->description = $obj->description;
