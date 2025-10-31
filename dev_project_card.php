@@ -621,13 +621,7 @@ if ($object->id > 0 && (empty($action) || ($action != 'edit' && $action != 'crea
 		print '<div class="fichecenter" style="text-align: left !important;">';
 		print '<div class="underbanner clearboth"></div>';
 
-		print '<div style="text-align: left !important;">';
-		print '<table class="centpercent notopnoleftnoright table-fiche-title" style="margin-bottom: 10px; text-align: left !important;">';
-		print '<tr class="titre">';
-		print '<td class="nobordernopadding" style="text-align: left !important;">';
-		print '<div class="titre inline-block" style="text-align: left !important;">'.$langs->trans("DevPhases").'</div>';
-		print '</td></tr></table>';
-		print '</div>';
+		print '<h3 style="text-align: left; margin-left: 0; padding-left: 0;">'.$langs->trans("DevPhases").'</h3>';
 
 		// Get phases
 		$phases = $phase->getPhasesByProject($object->id);
