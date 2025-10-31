@@ -345,7 +345,16 @@ print '</div>';
 
 // Delete confirmation
 if ($action == 'delete') {
-	print $form->formconfirm($_SERVER["PHP_SELF"].'?type='.$type.'&id='.$template_id, $langs->trans("DeleteTemplate"), $langs->trans("ConfirmDeleteTemplate"), 'confirm_delete', '', 0, 1);
+	$formconfirm = $form->formconfirm(
+		$_SERVER["PHP_SELF"].'?type='.$type.'&id='.GETPOST('id', 'int').'&template_id='.$template_id,
+		$langs->trans("DeleteTemplate"),
+		$langs->trans("ConfirmDeleteTemplate"),
+		'confirm_delete',
+		'',
+		0,
+		1
+	);
+	print $formconfirm;
 }
 
 print dol_get_fiche_end();
