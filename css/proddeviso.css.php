@@ -112,56 +112,42 @@ div.mainmenu.proddeviso {
 }
 
 /* Development Phases - Force left alignment */
-.fichecenter {
+.ficheleft {
 	text-align: left !important;
+	width: 100%;
 }
 
-.fichecenter .table-fiche-title {
+.ficheleft .table-fiche-title {
 	text-align: left !important;
 	margin-left: 0 !important;
 }
 
-.fichecenter .table-fiche-title td {
+.ficheleft .table-fiche-title td {
 	text-align: left !important;
 }
 
-/* Compact Phase Tabs - Make them fit in one row and align left */
-.fichecenter .tabBar {
+/* Compact Phase Tabs */
+.ficheleft .tabBar {
 	text-align: left !important;
-	white-space: nowrap;
-	overflow-x: auto;
-	overflow-y: hidden;
 	margin-left: 0 !important;
 	padding-left: 0 !important;
-	justify-content: flex-start !important;
 }
 
-.fichecenter .tabBar table {
+.ficheleft .tabBar table {
 	width: auto !important;
-	min-width: auto !important;
 	margin-left: 0 !important;
-	margin-right: auto !important;
-	display: inline-table !important;
 }
 
-.fichecenter .tabBar table td {
+.ficheleft .tabBar table td {
 	padding: 3px 5px !important;
-	white-space: nowrap;
 	font-size: 0.85em;
 }
 
-.fichecenter .tabBar table td a {
+.ficheleft .tabBar table td a {
 	padding: 4px 8px !important;
-	display: inline-block;
 }
 
-/* Task table also left aligned */
-.fichecenter .div-table-responsive-no-min {
+.ficheleft table {
 	text-align: left !important;
 	margin-left: 0 !important;
-}
-
-.fichecenter table.tagtable {
-	margin-left: 0 !important;
-	text-align: left !important;
 }
