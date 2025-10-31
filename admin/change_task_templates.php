@@ -74,7 +74,7 @@ if ($action == 'save_template' && !$cancel && !empty($template_name) && !empty($
 	$error = 0;
 	
 	// First, check if template name already exists
-	$sql = "SELECT COUNT(*) as nb FROM ".MAIN_DB_PREFIX."proddeviso_dev_task_template_set";
+	$sql = "SELECT COUNT(*) as nb FROM ".MAIN_DB_PREFIX."proddeviso_change_task_template_set";
 	$sql .= " WHERE entity = ".(int)$conf->entity;
 	$sql .= " AND template_name = '".$db->escape($template_name)."'";
 	$resql = $db->query($sql);
@@ -89,16 +89,16 @@ if ($action == 'save_template' && !$cancel && !empty($template_name) && !empty($
 	
 	if (!$error) {
 		// Create template set
-		$sql = "INSERT INTO ".MAIN_DB_PREFIX."proddeviso_dev_task_template_set";
+		$sql = "INSERT INTO ".MAIN_DB_PREFIX."proddeviso_change_task_template_set";
 		$sql .= " (entity, template_name, date_creation, fk_user_creat)";
 		$sql .= " VALUES (".(int)$conf->entity.", '".$db->escape($template_name)."', '".$db->idate(dol_now())."', ".(int)$user->id.")";
 		
 		if ($db->query($sql)) {
-			$template_set_id = $db->last_insert_id(MAIN_DB_PREFIX."proddeviso_dev_task_template_set");
+			$template_set_id = $db->last_insert_id(MAIN_DB_PREFIX."proddeviso_change_task_template_set");
 			
 			// Add selected tasks to template
 			foreach ($selected_tasks as $task_id) {
-				$sql = "INSERT INTO ".MAIN_DB_PREFIX."proddeviso_dev_task_template_set_line";
+				$sql = "INSERT INTO ".MAIN_DB_PREFIX."proddeviso_change_task_template_set_line";
 				$sql .= " (fk_template_set, fk_task_template)";
 				$sql .= " VALUES (".(int)$template_set_id.", ".(int)$task_id.")";
 				
@@ -132,7 +132,7 @@ if ($action == 'save_template' && !$cancel && !empty($template_name) && !empty($
 
 $form = new Form($db);
 
-$title = $langs->trans("DevTaskTemplates");
+$title = $langs->trans("ChangeTaskTemplates");
 $help_url = '';
 
 llxHeader('', $title, $help_url, '', 0, 0, '', '', '', 'mod-proddeviso page-admin');
@@ -145,14 +145,14 @@ print dol_get_fiche_head($head, 'change_task_templates', $langs->trans("Module10
 
 // Hardcoded 8 ISO Change Management Phases
 $change_phases = array(
-	'Change Submission',
-	'Initial Review',
-	'Impact Assessment',
-	'Department Reviews',
-	'CCB Decision',
-	'Implementation',
-	'Verification',
-	'Closure'
+	array('order' => 1, 'name' => 'Change Submission', 'desc' => 'Initial submission and documentation of the change request'),
+	array('order' => 2, 'name' => 'Initial Review', 'desc' => 'Initial assessment and validation of the change request'),
+	array('order' => 3, 'name' => 'Impact Assessment', 'desc' => 'Detailed analysis of potential impacts and risks'),
+	array('order' => 4, 'name' => 'Department Reviews', 'desc' => 'Review by all affected departments and stakeholders'),
+	array('order' => 5, 'name' => 'CCB Decision', 'desc' => 'Change Control Board evaluation and decision'),
+	array('order' => 6, 'name' => 'Implementation', 'desc' => 'Execution of approved changes'),
+	array('order' => 7, 'name' => 'Verification', 'desc' => 'Verification that changes were implemented correctly'),
+	array('order' => 8, 'name' => 'Closure', 'desc' => 'Final documentation and formal closure of the change request')
 );
 
 // Create/Edit form
@@ -230,104 +230,179 @@ if ($action == 'create' || $action == 'edit') {
 	print '</form>';
 	
 } else {
-	// List view
-	print '<div class="div-table-responsive-no-min">';
+	// List view with checkboxes like dev_task_templates.php
+	print '<div class="info">';
+	print $langs->trans("ChangeTaskTemplatesDesc").'<br>';
+	print $langs->trans("SelectTasksForTemplate");
+	print '</div>';
+
+	// Form for template creation
+	print '<form method="POST" action="'.$_SERVER["PHP_SELF"].'">';
+	print '<input type="hidden" name="token" value="'.newToken().'">';
+	print '<input type="hidden" name="action" value="save_template">';
 	
-	foreach ($change_phases as $phase_name) {
-		print '<h3>'.$phase_name.'</h3>';
+	$total_tasks = 0;
+	$total_active_tasks = 0;
+	
+	foreach ($change_phases as $phase) {
+		// Phase header
+		print '<div class="div-table-responsive-no-min" style="margin-bottom: 30px;">';
+		print '<table class="noborder centpercent">';
+		print '<tr class="liste_titre">';
+		print '<th style="width: 30px;"><input type="checkbox" class="phase-checkbox" data-phase="'.$phase['order'].'"></th>';
+		print '<th colspan="4">';
+		print '<span style="font-size: 1.2em;">'.($phase['order']).'. '.$phase['name'].'</span>';
+		if (!empty($phase['desc'])) {
+			print ' <span class="opacitymedium">- '.$phase['desc'].'</span>';
+		}
+		print '</th>';
+		print '</tr>';
 		
 		// Get tasks for this phase
 		$sql = "SELECT rowid, task_name, description, task_order, is_active";
 		$sql .= " FROM ".MAIN_DB_PREFIX."proddeviso_change_task_template";
-		$sql .= " WHERE phase_name = '".$db->escape($phase_name)."'";
+		$sql .= " WHERE phase_name = '".$db->escape($phase['name'])."'";
 		$sql .= " AND entity IN (".getEntity('proddeviso').")";
 		$sql .= " ORDER BY task_order ASC, rowid ASC";
 		
 		$resql = $db->query($sql);
 		if ($resql) {
 			$num = $db->num_rows($resql);
+			$total_tasks += $num;
 			
 			if ($num == 0) {
-				print '<div class="opacitymedium">'.$langs->trans("NoTaskTemplates").'</div>';
+				print '<tr><td colspan="5" class="center opacitymedium" style="padding: 20px;">';
+				print $langs->trans("NoTaskTemplatesForPhase");
+				print '</td></tr>';
 			} else {
-				print '<table class="noborder centpercent">';
-				print '<tr class="liste_titre">';
-				print '<th class="center" width="40">#</th>';
-				print '<th>'.$langs->trans("TaskName").'</th>';
-				print '<th>'.$langs->trans("Description").'</th>';
-				print '<th class="center" width="60">'.$langs->trans("Active").'</th>';
-				print '<th class="center" width="120">'.$langs->trans("Actions").'</th>';
-				print '</tr>';
-				
 				$i = 0;
-				while ($obj = $db->fetch_object($resql)) {
+				while ($task = $db->fetch_object($resql)) {
 					$i++;
-					print '<tr class="oddeven">';
+					if ($task->is_active) {
+						$total_active_tasks++;
+					}
 					
-					// Order
-					print '<td class="center">'.$obj->task_order.'</td>';
+					print '<tr class="oddeven phase-'.$phase['order'].'-task">';
+					
+					// Checkbox
+					print '<td class="center">';
+					print '<input type="checkbox" name="selected_tasks[]" value="'.$task->rowid.'" class="task-checkbox phase-'.$phase['order'].'-checkbox">';
+					print '</td>';
+					
+					// Task order
+					print '<td style="width: 50px;" class="center">'.$task->task_order.'</td>';
 					
 					// Task name
-					print '<td><strong>'.$obj->task_name.'</strong></td>';
+					print '<td style="width: 40%;"><strong>'.dol_escape_htmltag($task->task_name).'</strong></td>';
 					
 					// Description
-					print '<td class="small">'.dol_trunc($obj->description, 100).'</td>';
-					
-					// Active
-					print '<td class="center">';
-					print ($obj->is_active ? '<span class="badge badge-status4 badge-status">'.img_picto('', 'tick').'</span>' : '<span class="badge badge-status8 badge-status">-</span>');
+					print '<td class="small">';
+					if (!empty($task->description)) {
+						$desc = dol_trunc($task->description, 120);
+						print '<span title="'.dol_escape_htmltag($task->description).'">'.dol_escape_htmltag($desc).'</span>';
+					} else {
+						print '<span class="opacitymedium">-</span>';
+					}
 					print '</td>';
 					
-					// Actions
-					print '<td class="center nowraponall">';
-					
-					// Edit
-					print '<a class="editfielda" href="'.$_SERVER["PHP_SELF"].'?action=edit&id='.$obj->rowid.'&token='.newToken().'">';
-					print img_edit();
-					print '</a>';
-					
-					// Up
-					if ($i > 1) {
-						print ' <a href="'.$_SERVER["PHP_SELF"].'?action=up&id='.$obj->rowid.'&token='.newToken().'">';
-						print img_up();
-						print '</a>';
+					// Active status
+					print '<td style="width: 80px;" class="center">';
+					if ($task->is_active) {
+						print '<span class="badge badge-status4 badge-status">'.img_picto('', 'tick').' '.$langs->trans("Active").'</span>';
 					} else {
-						print ' '.img_up('', 'style="opacity:0.3"');
+						print '<span class="badge badge-status8 badge-status">'.$langs->trans("Inactive").'</span>';
 					}
-					
-					// Down
-					if ($i < $num) {
-						print ' <a href="'.$_SERVER["PHP_SELF"].'?action=down&id='.$obj->rowid.'&token='.newToken().'">';
-						print img_down();
-						print '</a>';
-					} else {
-						print ' '.img_down('', 'style="opacity:0.3"');
-					}
-					
-					// Delete
-					print ' <a href="'.$_SERVER["PHP_SELF"].'?action=delete&id='.$obj->rowid.'&token='.newToken().'">';
-					print img_delete();
-					print '</a>';
-					
 					print '</td>';
+					
 					print '</tr>';
 				}
-				
-				print '</table>';
 			}
 			
 			$db->free($resql);
 		}
 		
-		// Add new task button
-		print '<div class="center" style="margin-top:10px; margin-bottom:30px;">';
-		print '<a class="button button-add" href="'.$_SERVER["PHP_SELF"].'?action=create&phase_name='.urlencode($phase_name).'&token='.newToken().'">';
-		print $langs->trans("AddTaskTemplate");
-		print '</a>';
+		print '</table>';
 		print '</div>';
 	}
 	
+	// Template saving section
+	print '<div class="div-table-responsive-no-min" style="margin-bottom: 30px; background: #f8f9fa; padding: 20px; border-radius: 5px;">';
+	print '<h3>'.$langs->trans("SaveAsTemplate").'</h3>';
+	print '<table class="noborder centpercent">';
+	print '<tr>';
+	print '<td style="width: 200px;"><label for="template_name"><strong>'.$langs->trans("TemplateName").'</strong> *</label></td>';
+	print '<td>';
+	print '<input type="text" name="template_name" id="template_name" class="flat minwidth300" required maxlength="100" placeholder="'.$langs->trans("EnterTemplateName").'">';
+	print '</td>';
+	print '</tr>';
+	print '<tr>';
+	print '<td colspan="2" class="center" style="padding-top: 15px;">';
+	print '<input type="submit" class="button" value="'.$langs->trans("SaveTemplate").'" id="save_template_btn">';
+	print ' &nbsp; ';
+	print '<input type="button" class="button button-cancel" value="'.$langs->trans("Cancel").'" onclick="location.href=\''.$_SERVER["PHP_SELF"].'\'">';
+	print '</td>';
+	print '</tr>';
+	print '</table>';
+	print '<div id="selected_count" style="margin-top: 10px; text-align: center; font-weight: bold;"></div>';
 	print '</div>';
+	
+	// Summary statistics
+	print '<div class="fichecenter">';
+	print '<div class="div-table-responsive-no-min">';
+	print '<table class="noborder centpercent">';
+	print '<tr class="liste_titre">';
+	print '<th colspan="2">'.$langs->trans("Summary").'</th>';
+	print '</tr>';
+	print '<tr class="oddeven">';
+	print '<td width="50%">'.$langs->trans("TotalPhases").'</td>';
+	print '<td width="50%"><strong>'.count($change_phases).'</strong></td>';
+	print '</tr>';
+	print '<tr class="oddeven">';
+	print '<td>'.$langs->trans("TotalTaskTemplates").'</td>';
+	print '<td><strong>'.$total_tasks.'</strong></td>';
+	print '</tr>';
+	print '<tr class="oddeven">';
+	print '<td>'.$langs->trans("ActiveTaskTemplates").'</td>';
+	print '<td><strong>'.$total_active_tasks.'</strong></td>';
+	print '</tr>';
+	print '</table>';
+	print '</div>';
+	print '</div>';
+	
+	print '</form>';
+	
+	// JavaScript for checkbox selection
+	print '<script type="text/javascript">
+	$(document).ready(function() {
+		// Phase checkbox handler
+		$(".phase-checkbox").on("change", function() {
+			var phaseId = $(this).data("phase");
+			var checked = $(this).prop("checked");
+			$(".phase-" + phaseId + "-checkbox").prop("checked", checked);
+			updateSelectedCount();
+		});
+		
+		// Task checkbox handler
+		$(".task-checkbox").on("change", function() {
+			updateSelectedCount();
+		});
+		
+		// Update selected count
+		function updateSelectedCount() {
+			var count = $(".task-checkbox:checked").length;
+			if (count > 0) {
+				$("#selected_count").html("'.$langs->trans("SelectedTasks").': <span style=\"color: #28a745;\">" + count + "</span>");
+				$("#save_template_btn").prop("disabled", false);
+			} else {
+				$("#selected_count").html("<span style=\"color: #dc3545;\">'.$langs->trans("NoTasksSelected").'</span>");
+				$("#save_template_btn").prop("disabled", true);
+			}
+		}
+		
+		// Initial count
+		updateSelectedCount();
+	});
+	</script>';
 }
 
 // Delete confirmation
