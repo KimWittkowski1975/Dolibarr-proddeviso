@@ -1,5 +1,5 @@
 <?php
-/* Copyright (C) 2025 Kim Wittkowski <kim.wittkowski@gmx.de>
+/* Copyright (C) 2025 Kim Wittkowski <kim@wittkowski-it.de>
  * Copyright (C) 2007-2017 Laurent Destailleur  <eldy@users.sourceforge.net>
  *
  * This program is free software; you can redistribute it and/or modify
